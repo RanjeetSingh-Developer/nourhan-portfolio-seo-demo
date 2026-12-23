@@ -11,7 +11,7 @@ minimum set of files a task needs.
 | 1 | Read the provider entry point | `CLAUDE.md`, `AGENTS.md`, or the custom system prompt |
 | 2 | Read global framework instructions | `core/framework-rules.md` |
 | 3 | Identify the active website | `sites/README.md` |
-| 4 | Pass the setup gate for that site | `{site}/*.md` (token scan only) |
+| 4 | Pass the setup gate for that site | `{site}/*.md` (token scan only). Codebase setup may create repository config first. |
 | 5 | Understand the task and route it | `core/registry.md` (routing table) |
 | 6 | Identify responsible agents and their order | `core/registry.md`, `core/collaboration.md` if more than one agent |
 | 7 | Load only those agents | `agents/<agent-id>.md` |
@@ -19,7 +19,7 @@ minimum set of files a task needs.
 | 9 | Load the workflow, if the task matches one | `workflows/<workflow>.md` |
 | 10 | Register only the capabilities the agents declare | `integrations/capabilities.md`, `{site}/data-sources.md` |
 | 11 | Load the site context each agent declares | `{site}/<file>.md` from the agent's `context:` list |
-| 12 | Execute, pass artifacts, save outputs | `core/output-contracts.md`, `{work}/` |
+| 12 | Execute, pass artifacts, save outputs | `core/output-contracts.md`, `{work}/`. Implementation tasks also edit approved source files in `{repo}`. |
 
 Steps 1 to 6 are cheap (small index files). Steps 7 to 11 scale with the number of
 agents actually selected, not with the size of the framework.

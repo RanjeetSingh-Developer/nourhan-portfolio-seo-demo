@@ -19,6 +19,18 @@ capabilities, outputs) live in each agent's frontmatter, which is authoritative.
 | content-evaluator | content | Pre-publish quality, fact, tone, and CTR gate | `agents/content-evaluator.md` |
 | project-manager | planning | Prioritized backlog and execution plan from other agents' outputs | `agents/project-manager.md` |
 | setup-agent | system | Creating and updating site configuration | `agents/setup-agent.md` |
+| website-setup-agent | system | Discovering repository architecture, pages, and SEO implementation | `agents/website-setup-agent.md` |
+| landing-page-seo-agent | analysis | Source-aware landing page SEO analysis | `agents/landing-page-seo-agent.md` |
+| blog-seo-agent | analysis | Source-aware blog SEO analysis and content planning | `agents/blog-seo-agent.md` |
+| keyword-research-agent | research | Keyword mapping, intent, and cannibalization checks | `agents/keyword-research-agent.md` |
+| landing-page-implementation-agent | implementation | Applying approved landing page SEO changes in source | `agents/landing-page-implementation-agent.md` |
+| blog-implementation-agent | implementation | Applying approved blog SEO changes in source | `agents/blog-implementation-agent.md` |
+| technical-seo-implementation-agent | implementation | Applying approved technical SEO changes in source | `agents/technical-seo-implementation-agent.md` |
+| general-seo-implementation-agent | implementation | Applying other approved SEO source changes | `agents/general-seo-implementation-agent.md` |
+| code-verification-agent | verification | Checking source validity, scope, and conventions | `agents/code-verification-agent.md` |
+| seo-verification-agent | verification | Checking implemented SEO requirements | `agents/seo-verification-agent.md` |
+| build-test-verification-agent | verification | Running discovered install, build, test, and lint commands | `agents/build-test-verification-agent.md` |
+| conflict-resolution-agent | verification | Checking branch, diff scope, and git conflicts | `agents/conflict-resolution-agent.md` |
 
 Orchestration (routing, ordering, parallelism) is a role, not an agent. See `core/collaboration.md`.
 
@@ -29,9 +41,16 @@ Match the request to the smallest set of agents that answers it.
 | Request looks like | Agents | Workflow |
 |---|---|---|
 | "Set up / onboard / update config for a site" | setup-agent | `workflows/site-setup.md` |
+| "Discover / initialize this website repository" | website-setup-agent, setup-agent | `workflows/website-setup.md` |
+| "Run a codebase SEO audit" | website-setup-agent if inventory is missing or stale, then landing-page-seo-agent, blog-seo-agent, seo-technical-analyst, keyword-research-agent | `workflows/codebase-seo-audit.md` |
+| "Analyze landing page SEO from source" | landing-page-seo-agent | none |
+| "Analyze blog SEO from source" | blog-seo-agent | none |
+| "Research keywords for this site" | keyword-research-agent | none |
+| "Implement approved SEO changes" | matching implementation agents, then verification agents | `workflows/seo-implementation.md` |
 | "Run a full SEO analysis" | Multiple, chosen by judgment | `workflows/full-analysis.md` |
 | "Find opportunities", "analyze my GSC data" | seo-analyst | none |
 | "Audit technical SEO for [url]" | seo-technical-analyst | none |
+| "Audit technical SEO from source" | seo-technical-analyst | none |
 | "Analyze competitors for [keyword]" | competitor-analyst | none |
 | "Track competitor ads" | ad-intel-analyst | `workflows/recurring-reports.md` |
 | "Create a content brief for [topic]" | content-strategist (plus competitor-analyst if no brief inputs exist) | `workflows/content-production.md` |
@@ -58,6 +77,11 @@ Match the request to the smallest set of agents that answers it.
 | seo-quality-check | content-evaluator | `skills/seo-quality-check/SKILL.md` |
 | fact-check | content-evaluator | `skills/fact-check/SKILL.md` |
 | project-management | project-manager | `skills/project-management/SKILL.md` |
+| codebase-seo-discovery | website-setup-agent | `skills/codebase-seo-discovery/SKILL.md` |
+| source-seo-analysis | landing-page-seo-agent, blog-seo-agent, seo-technical-analyst | `skills/source-seo-analysis/SKILL.md` |
+| keyword-research | keyword-research-agent | `skills/keyword-research/SKILL.md` |
+| seo-implementation | implementation agents | `skills/seo-implementation/SKILL.md` |
+| seo-change-verification | verification agents | `skills/seo-change-verification/SKILL.md` |
 
 ## Standards
 
@@ -75,6 +99,9 @@ Match the request to the smallest set of agents that answers it.
 | full-analysis | Default end-to-end run | `workflows/full-analysis.md` |
 | content-production | Query to publish-ready draft | `workflows/content-production.md` |
 | recurring-reports | Weekly reporting and ad intel, schedulable | `workflows/recurring-reports.md` |
+| website-setup | First-time repository discovery plus site configuration | `workflows/website-setup.md` |
+| codebase-seo-audit | Source-first SEO audit using saved site inventory | `workflows/codebase-seo-audit.md` |
+| seo-implementation | Approved source changes, verification, and pull request | `workflows/seo-implementation.md` |
 
 ## Capabilities and integrations
 

@@ -6,7 +6,9 @@ Provider-neutral entry point for this repository. Any AI agent runtime (Claude C
 ## What this repository is
 
 An AI-powered SEO operations framework. Specialized agents analyze, prioritize, optimize,
-validate, and report on SEO performance using real data, for one or more websites.
+validate, implement, and report on SEO for one or more websites. The same folder can be
+copied into another website repository. Site-specific facts live only in `sites/<site-id>/`.
+When a live URL is unavailable, analyze and change the website source code.
 
 Agents decide WHEN to act. Skills define HOW. Standards define the rules every output
 follows. Workflows chain agents. Each website's configuration and outputs live in its own
@@ -16,7 +18,8 @@ folder under `sites/`.
 
 Every path in this framework (for example `core/registry.md` or `sites/<site-id>/`) is
 relative to the folder that contains this `AGENTS.md`, not to the root of the project it
-was copied into. Never write SEO outputs outside this folder.
+was copied into. Never write SEO analysis outputs outside this folder. Approved implementation agents may
+edit website source files in the surrounding repository.
 
 ## Start of every task
 

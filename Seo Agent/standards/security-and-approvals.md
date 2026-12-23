@@ -9,15 +9,25 @@ Stop and get explicit user approval before:
 
 | Action | Why |
 |---|---|
-| Publishing content or changing a live website, CMS, or repository | Agents produce drafts and recommendations. Humans publish. |
-| Editing site configuration in `{site}` | Only setup-agent edits config, and only during a setup or update the user started. |
+| Publishing content or changing a live website or CMS | Agents produce drafts, source changes, and pull requests. Humans merge and deploy. |
+| Editing website source during an implementation task the user or workflow started | Implementation is allowed only for the approved plan, on the current branch, and only through a pull request into the configured base branch. |
+| Editing site configuration in `{site}` | setup-agent and website-setup-agent edit config during setup, update, or discovery the user started. Implementation runs may refresh discovery files when the repository fingerprint changed. |
 | Changing pages or sections listed as off-limits in `{site}/seo-strategy.md` | Off-limits means no proposed changes without approval. |
 | Running paid API calls at volume (for example DataForSEO batch requests) | These cost money per call. |
 | Writing records to an external tracker (Airtable, Sheets, Notion) | External system of record. |
 | Any deployment, scheduling, or automation setup (for example n8n) | Not authorized by default. |
 
-content-evaluator is the last quality gate before publishing. Its "not ready" verdict
-blocks publishing until resolved or explicitly overridden by the user.
+content-evaluator is the content quality gate. Code, SEO, build/test, and conflict
+verification agents are required before a pull request claims success. A failed required
+check blocks the pull request until it is fixed or a human accepts the remaining issue.
+
+Git rules:
+- Work on the current checked-out branch. Do not create a new branch for each run.
+- Open or update one pull request from the current branch into the configured base branch.
+- Never commit implementation changes directly to the base branch.
+- Never merge a pull request. Never deploy.
+- Never force-push. Never discard unrelated user changes.
+- If the current branch is the base branch, stop implementation and ask for a review branch.
 
 ## Secrets
 

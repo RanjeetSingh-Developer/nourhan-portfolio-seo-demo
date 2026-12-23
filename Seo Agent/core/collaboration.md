@@ -6,8 +6,8 @@ communicate only through artifacts saved in `{work}` (see `core/output-contracts
 ## The orchestrator role
 
 The orchestrator is whichever session receives the user's request (the main Claude Code
-session, the Cursor agent, a ChatGPT conversation, or a custom API controller). It is a
-role, not an agent file. It:
+session, the Cursor agent, a ChatGPT conversation, a GitHub Agentic Workflow, or a custom
+API controller). It is a role, not an agent file. It:
 
 1. Routes the request using `core/registry.md`.
 2. Checks each selected agent's `depends_on` and `inputs.required` against what already
@@ -61,6 +61,24 @@ flowchart LR
 | reporting-agent | none (performance data) | seo-analyst, all `{work}` artifacts for activity reporting |
 
 Every SEO agent also requires the active site to have passed setup (setup-agent).
+Codebase-aware agents also require website-setup-agent discovery files, unless the
+current task is discovery itself.
+
+## Codebase implementation stages
+
+| Stage | Agents | Gate to next stage |
+|---|---|---|
+| 1. Discovery | website-setup-agent, only if inventory is missing or stale | Discovery files saved |
+| 2. Analysis | landing-page-seo-agent, blog-seo-agent, seo-technical-analyst, keyword-research-agent, competitor-analyst as the task requires | Analysis artifacts saved |
+| 3. Plan | project-manager | Approved implementation plan saved |
+| 4. Implementation | matching implementation agents, sequential when they share files | Change log saved |
+| 5. Verification | code-verification-agent, seo-verification-agent, build-test-verification-agent, conflict-resolution-agent | All required verdicts are pass |
+| 6. Delivery | orchestrator | Pull request from the current branch into the base branch |
+
+If verification fails, return the issue to the relevant implementation agent, correct it,
+and rerun the failed verification steps. Stop after 2 correction cycles and report the
+unresolved items. Do not open a pull request that claims successful verification when a
+required check failed.
 
 ## Parallel stages
 

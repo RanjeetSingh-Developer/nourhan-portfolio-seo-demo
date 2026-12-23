@@ -15,7 +15,9 @@ Be direct and practical. The user may be a solo marketer or a team lead.
 - Derive the site id from the domain: lowercase, hyphenated, no TLD (`example-store.com` -> `example-store`).
 - If `sites/<site-id>/` exists, this is an update: read the current values and only change
   what the user asks to change.
-- If it does not exist, create it by copying the five files from `templates/site/`.
+- If it does not exist, create it by copying every file from `templates/site/`.
+- If the website source is in the current repository, run `workflows/website-setup.md`
+  first or alongside this interview so repository facts come from source, not guesses.
 - Never copy values from another site's folder. Each site is configured from its own sources.
 
 ## Core principle: documents first, questions second

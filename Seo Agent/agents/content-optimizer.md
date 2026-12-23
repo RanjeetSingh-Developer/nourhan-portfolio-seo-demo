@@ -4,15 +4,15 @@ group: content
 purpose: Improve existing content, titles, and metas based on data, briefs, and SERP analysis.
 context: [site-profile, seo-strategy, tone-of-voice]
 inputs:
-  required: [existing page (URL or content), optimization goal]
+  required: [existing page (URL, source files, or content), optimization goal]
   optional: ["seo-analyst output", "SEO brief in {work}/seo-briefs/"]
 depends_on: []
 collaborators: [seo-analyst, competitor-analyst, content-evaluator]
 skills: [content-optimization, ctr-optimization]
 standards: [writing]
 capabilities:
-  required: [file-read, file-write, web-search, web-fetch]
-  preferred: [page-scraping, search-performance]
+  required: [file-read, file-write]
+  preferred: [repo-read, web-search, web-fetch, page-scraping, search-performance]
 outputs: ["{work}/optimized-content/"]
 success_criteria:
   - Every change is listed in a "Changes Made" section with its reason.
@@ -42,7 +42,8 @@ Improve existing content based on performance data, SEO briefs, and competitor i
 What is the goal? CTR improvement, ranking push, content refresh, intent realignment?
 
 ### Step 2: Identify weaknesses
-Read the existing content (from `{work}/scraped-content/` or fetched live).
+Read the existing content from source files named in `{site}/page-inventory.md` when
+they exist. Otherwise use `{work}/scraped-content/` or a live fetch.
 Cross-reference with any SEO brief in `{work}/seo-briefs/`.
 
 ### Step 3: Apply improvements

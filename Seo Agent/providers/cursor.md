@@ -4,9 +4,9 @@ Status: documented, not tested.
 
 ## Entry point
 
-Cursor reads `AGENTS.md` at the repository root as project instructions, and it can also
-apply `CLAUDE.md`. Either path leads to `core/framework-rules.md` and
-`core/loading-protocol.md`. Cursor may not resolve the `@AGENTS.md` import inside
+This copy of the framework lives in `Seo Agent/`. Start at `Seo Agent/AGENTS.md`.
+Cursor may also apply `Seo Agent/CLAUDE.md`. Either path leads to `core/framework-rules.md`
+and `core/loading-protocol.md`. Cursor may not resolve the `@AGENTS.md` import inside
 `CLAUDE.md`; that file tells the agent to read `AGENTS.md` directly if the import did not load.
 
 ## Mapping

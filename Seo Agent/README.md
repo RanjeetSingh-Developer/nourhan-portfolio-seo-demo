@@ -1,19 +1,17 @@
 # Growth Ops Agents
 
-An AI-powered SEO operations framework. Specialized agents analyze, prioritize, optimize, validate, and report on SEO performance using real data, for one or more websites. Claude Code is the primary runtime; the framework itself is provider-independent (see `providers/`).
+An AI-powered SEO operations framework. Specialized agents analyze, prioritize, optimize, implement, validate, and report on SEO for one or more websites. Claude Code is the primary interactive runtime; the framework itself is provider-independent (see `providers/`).
+
+This folder is reusable. Copy `Seo Agent/` into another website repository, add a `sites/<site-id>/` configuration, and set `default_site` in `sites/README.md`. Do not hardcode a website stack in agents or workflows.
 
 ## What it does
 
-- Analyzes SEO performance data to find high-impact opportunities
-- Audits technical SEO (crawlability, indexing, Core Web Vitals, structured data)
-- Analyzes competitors and generates actionable SEO briefs
-- Creates content strategy and structured content briefs
-- Writes SEO/AEO/GEO-optimized content
-- Optimizes existing content based on performance data
-- Validates quality, facts, and tone before publishing
-- Generates recurring performance reports (n8n-ready for scheduling)
-- Tracks competitor ad creative weekly (Meta + LinkedIn Ad Libraries, angle mix, durable ads, new creative)
-- Prioritizes everything into a structured execution backlog
+- Discovers a website repository: stack, pages, content sources, and current SEO implementation
+- Analyzes landing pages, blogs, keywords, competitors, and technical SEO from source files
+- Uses live URLs for competitor research and for the site itself after it is deployed
+- Implements approved SEO changes in source
+- Verifies code, SEO, build/test, and git scope before a pull request
+- Generates recurring reports and a prioritized execution backlog
 
 ## Architecture
 
@@ -21,17 +19,16 @@ An AI-powered SEO operations framework. Specialized agents analyze, prioritize, 
 AGENTS.md        -> provider-neutral entry point
 CLAUDE.md        -> Claude Code entry point (imports AGENTS.md)
 core/            -> rules, loading protocol, registry, collaboration, output contracts
-agents/          -> 11 agents (10 SEO agents + setup), each owns one responsibility
-skills/          -> 13 focused skills, agents declare which they use
+agents/          -> specialized agents, each owns one responsibility
+skills/          -> reusable methods
 standards/       -> data integrity, writing, security and approvals
-workflows/       -> multi-agent procedures (setup, full analysis, content, reports)
+workflows/       -> multi-agent procedures
 integrations/    -> capability-to-tool mapping, n8n scheduling pattern
-providers/       -> Claude Code, Cursor, ChatGPT, custom API notes
+providers/       -> Claude Code, Cursor, ChatGPT, GitHub Agentic Workflows, custom API notes
 templates/site/  -> blank site config used by setup
-sites/<site-id>/ -> one website's config plus its work/ outputs (n8n-ready)
+sites/<site-id>/ -> one website's config plus its work/ outputs
 .claude/commands -> Claude Code slash commands (/setup)
 ```
-
 
 ## Setup
 
@@ -39,34 +36,46 @@ sites/<site-id>/ -> one website's config plus its work/ outputs (n8n-ready)
 /setup <site-id>
 ```
 
-Interviews you about your site, tools, brand, and strategy. Creates `sites/<site-id>/` from `templates/site/` and unlocks all agents for that site. Nothing runs against placeholder data. Outside Claude Code, ask the agent to "run site setup for <domain>".
+For a repository-backed site, also run website setup. That discovers source facts and stores them in `sites/<site-id>/`. Outside Claude Code, ask the agent to "run website setup for <site-id>".
 
-A fictional demo site, `sites/trackly/`, shows a complete configuration and real pipeline outputs.
+## Two execution modes
+
+1. First-time setup: discover the repository, write site configuration, and produce an initial audit. Do not change application source unless an implementation task is requested.
+2. Regular automation: load the saved site configuration, run only the agents the task needs, implement approved changes on the current branch, verify them, and open or update a pull request into the base branch.
+
+## Reuse on another site
+
+1. Copy this folder into the other repository.
+2. Create `sites/<new-site-id>/` from `templates/site/`.
+3. Fill the config files, including `repository-profile.md`.
+4. Set `default_site` in `sites/README.md`.
+5. Keep GitHub workflow prompts pointed at this folder and the chosen site id.
 
 ## Quick start
 
 After setup:
 
 ```
-"Run an SEO analysis on my site"
-"Audit technical SEO for [url]"
+"Run a codebase SEO audit"
+"Audit technical SEO from source"
+"Research keywords for this site"
 "Analyze competitors for [keyword]"
-"Create a content brief for [topic]"
+"Implement approved SEO changes"
 "Generate a weekly SEO report"
 ```
 
 ## Tools this system works with
 
-All optional. Everything works with free built-in web search by default.
+All optional. Everything works with built-in web search and repository files by default.
 
 | Tool | Cost | What it adds |
 |---|---|---|
-| Google Search Console | Free | Your own ranking and click data |
+| Google Search Console | Free | Ranking and click data after the site is live |
 | DataForSEO | Pay-per-call | Keyword and SERP data |
 | GA4 | Free | Traffic and conversion data |
 | Firecrawl / Apify | Low cost | Competitor page scraping |
 | Airtable / Google Sheets | Free tier | Project tracking |
 
-## n8n-ready
+## Delivery
 
-The reporting agent's output format is designed for automated pickup. Add an n8n workflow later to trigger weekly reports and forward to Slack or email. See `integrations/n8n.md` for the pattern.
+Implementation changes stay on the current branch. The SEO team reviews the pull request, merges into the base branch, and deploys manually.

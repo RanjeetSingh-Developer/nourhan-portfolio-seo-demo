@@ -32,6 +32,18 @@ links stay valid.
 | project-manager | `project-plans/` | none |
 | reporting-agent | `reports/` | none |
 | setup-agent | writes `{site}` config, not `{work}` | n/a |
+| website-setup-agent | writes `{site}` discovery files and `{work}/discovery/` | none |
+| landing-page-seo-agent | `landing-page-audits/` | none |
+| blog-seo-agent | `blog-audits/` | none |
+| keyword-research-agent | `keyword-research/` | none |
+| landing-page-implementation-agent | `implementations/` | none |
+| blog-implementation-agent | `implementations/` | none |
+| technical-seo-implementation-agent | `implementations/` | none |
+| general-seo-implementation-agent | `implementations/` | none |
+| code-verification-agent | `verifications/` | none |
+| seo-verification-agent | `verifications/` | none |
+| build-test-verification-agent | `verifications/` | none |
+| conflict-resolution-agent | `verifications/` | none |
 
 ## Artifact header
 
