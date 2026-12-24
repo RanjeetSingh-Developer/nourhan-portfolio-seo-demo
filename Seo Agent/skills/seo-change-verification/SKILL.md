@@ -9,7 +9,7 @@ Verification agents inspect the implementation. They do not silently rewrite it.
 
 ## Code
 Changed files parse, imports resolve, routing still matches the inventory, and the diff
-stays inside the approved file list.
+stays inside the planned file list.
 
 ## SEO
 Titles, descriptions, headings, canonicals, structured data, internal links, and

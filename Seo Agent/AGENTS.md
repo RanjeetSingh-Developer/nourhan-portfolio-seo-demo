@@ -9,6 +9,7 @@ An AI-powered SEO operations framework. Specialized agents analyze, prioritize, 
 validate, implement, and report on SEO for one or more websites. The same folder can be
 copied into another website repository. Site-specific facts live only in `sites/<site-id>/`.
 When a live URL is unavailable, analyze and change the website source code.
+Copying this folder into another repository is documented in `SETUP_GUIDE.md`.
 
 Agents decide WHEN to act. Skills define HOW. Standards define the rules every output
 follows. Workflows chain agents. Each website's configuration and outputs live in its own

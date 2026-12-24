@@ -19,7 +19,7 @@ minimum set of files a task needs.
 | 9 | Load the workflow, if the task matches one | `workflows/<workflow>.md` |
 | 10 | Register only the capabilities the agents declare | `integrations/capabilities.md`, `{site}/data-sources.md` |
 | 11 | Load the site context each agent declares | `{site}/<file>.md` from the agent's `context:` list |
-| 12 | Execute, pass artifacts, save outputs | `core/output-contracts.md`, `{work}/`. Implementation tasks also edit approved source files in `{repo}`. |
+| 12 | Execute, pass artifacts, save outputs | `core/output-contracts.md`, `{work}/`. Implementation tasks also edit planned source files in `{repo}`. |
 
 Steps 1 to 6 are cheap (small index files). Steps 7 to 11 scale with the number of
 agents actually selected, not with the size of the framework.

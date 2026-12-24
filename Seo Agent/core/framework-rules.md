@@ -61,7 +61,7 @@ Every agent writes its analysis output to `{work}` as defined in `core/output-co
 This is what makes the system auditable and n8n-ready. Outputs for one site never go
 into another site's folder.
 
-Implementation agents may also edit website source files listed in an approved
+Implementation agents may also edit website source files listed in an
 implementation plan. They still save a change log to `{work}`. They do not write
 outside `{repo}` and they do not edit another site's folder.
 
@@ -96,7 +96,9 @@ Analysis agents recommend. Implementation agents edit source. Verification agent
 check the result. An implementation agent never marks its own work verified.
 Required order: analysis, implementation plan, implementation, code verification,
 SEO verification, build/test verification, conflict and diff verification, then a
-pull request from the current branch into the configured base branch.
+pull request into the checked-out base branch. Starting an implementation workflow
+approves the safe items in the plan produced during that run. GitHub Agentic Workflows
+publishes workspace edits onto an automation branch and does not commit to the base branch.
 
 ## Make it yours
 

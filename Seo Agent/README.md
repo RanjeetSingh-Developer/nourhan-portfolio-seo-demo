@@ -9,7 +9,7 @@ This folder is reusable. Copy `Seo Agent/` into another website repository, add 
 - Discovers a website repository: stack, pages, content sources, and current SEO implementation
 - Analyzes landing pages, blogs, keywords, competitors, and technical SEO from source files
 - Uses live URLs for competitor research and for the site itself after it is deployed
-- Implements approved SEO changes in source
+- Implements SEO changes in source after an implementation task starts
 - Verifies code, SEO, build/test, and git scope before a pull request
 - Generates recurring reports and a prioritized execution backlog
 
@@ -41,7 +41,7 @@ For a repository-backed site, also run website setup. That discovers source fact
 ## Two execution modes
 
 1. First-time setup: discover the repository, write site configuration, and produce an initial audit. Do not change application source unless an implementation task is requested.
-2. Regular automation: load the saved site configuration, run only the agents the task needs, implement approved changes on the current branch, verify them, and open or update a pull request into the base branch.
+2. Regular automation: load the saved site configuration, run only the agents the task needs, implement the safe items from the plan, verify them, and open or update a pull request into the checked-out base branch. GitHub Agentic Workflows publishes those edits from an automation branch.
 
 ## Reuse on another site
 
@@ -50,6 +50,7 @@ For a repository-backed site, also run website setup. That discovers source fact
 3. Fill the config files, including `repository-profile.md`.
 4. Set `default_site` in `sites/README.md`.
 5. Keep GitHub workflow prompts pointed at this folder and the chosen site id.
+6. Follow `SETUP_GUIDE.md` for GitHub secrets, permissions, workflow files, and compilation.
 
 ## Quick start
 
@@ -60,7 +61,8 @@ After setup:
 "Audit technical SEO from source"
 "Research keywords for this site"
 "Analyze competitors for [keyword]"
-"Implement approved SEO changes"
+"Implement SEO changes"
+"Run the weekly SEO automation"
 "Generate a weekly SEO report"
 ```
 
@@ -78,4 +80,4 @@ All optional. Everything works with built-in web search and repository files by 
 
 ## Delivery
 
-Implementation changes stay on the current branch. The SEO team reviews the pull request, merges into the base branch, and deploys manually.
+Implementation changes are delivered through a pull request. The SEO team reviews the pull request, merges into the base branch, and deploys manually. See `SETUP_GUIDE.md` to reuse this folder in another repository.

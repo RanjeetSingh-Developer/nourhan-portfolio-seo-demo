@@ -23,10 +23,10 @@ capabilities, outputs) live in each agent's frontmatter, which is authoritative.
 | landing-page-seo-agent | analysis | Source-aware landing page SEO analysis | `agents/landing-page-seo-agent.md` |
 | blog-seo-agent | analysis | Source-aware blog SEO analysis and content planning | `agents/blog-seo-agent.md` |
 | keyword-research-agent | research | Keyword mapping, intent, and cannibalization checks | `agents/keyword-research-agent.md` |
-| landing-page-implementation-agent | implementation | Applying approved landing page SEO changes in source | `agents/landing-page-implementation-agent.md` |
-| blog-implementation-agent | implementation | Applying approved blog SEO changes in source | `agents/blog-implementation-agent.md` |
-| technical-seo-implementation-agent | implementation | Applying approved technical SEO changes in source | `agents/technical-seo-implementation-agent.md` |
-| general-seo-implementation-agent | implementation | Applying other approved SEO source changes | `agents/general-seo-implementation-agent.md` |
+| landing-page-implementation-agent | implementation | Applying landing page SEO changes in source | `agents/landing-page-implementation-agent.md` |
+| blog-implementation-agent | implementation | Applying blog SEO changes in source | `agents/blog-implementation-agent.md` |
+| technical-seo-implementation-agent | implementation | Applying technical SEO changes in source | `agents/technical-seo-implementation-agent.md` |
+| general-seo-implementation-agent | implementation | Applying other SEO source changes | `agents/general-seo-implementation-agent.md` |
 | code-verification-agent | verification | Checking source validity, scope, and conventions | `agents/code-verification-agent.md` |
 | seo-verification-agent | verification | Checking implemented SEO requirements | `agents/seo-verification-agent.md` |
 | build-test-verification-agent | verification | Running discovered install, build, test, and lint commands | `agents/build-test-verification-agent.md` |
@@ -46,7 +46,8 @@ Match the request to the smallest set of agents that answers it.
 | "Analyze landing page SEO from source" | landing-page-seo-agent | none |
 | "Analyze blog SEO from source" | blog-seo-agent | none |
 | "Research keywords for this site" | keyword-research-agent | none |
-| "Implement approved SEO changes" | matching implementation agents, then verification agents | `workflows/seo-implementation.md` |
+| "Implement SEO changes" | matching implementation agents, then verification agents | `workflows/seo-implementation.md` |
+| "Run the weekly SEO automation" | website-setup-agent if needed, then analysis, research, implementation, and verification agents | `workflows/weekly-seo-automation.md` |
 | "Run a full SEO analysis" | Multiple, chosen by judgment | `workflows/full-analysis.md` |
 | "Find opportunities", "analyze my GSC data" | seo-analyst | none |
 | "Audit technical SEO for [url]" | seo-technical-analyst | none |
@@ -101,7 +102,8 @@ Match the request to the smallest set of agents that answers it.
 | recurring-reports | Weekly reporting and ad intel, schedulable | `workflows/recurring-reports.md` |
 | website-setup | First-time repository discovery plus site configuration | `workflows/website-setup.md` |
 | codebase-seo-audit | Source-first SEO audit using saved site inventory | `workflows/codebase-seo-audit.md` |
-| seo-implementation | Approved source changes, verification, and pull request | `workflows/seo-implementation.md` |
+| seo-implementation | Source changes, verification, and pull request | `workflows/seo-implementation.md` |
+| weekly-seo-automation | Weekly analyze, research, implement, validate, and pull request | `workflows/weekly-seo-automation.md` |
 
 ## Capabilities and integrations
 
