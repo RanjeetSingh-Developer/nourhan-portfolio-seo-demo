@@ -1,10 +1,10 @@
 ---
-description: Weekly source-first SEO audit that files one review issue and does not change application code.
-intent: Give the SEO team a current, evidence-based audit of the website repository without duplicate weekly issues or unsolicited source changes.
+description: Weekly SEO automation that analyzes the repository, implements source improvements, validates them, and opens a review pull request.
+intent: Run every Monday and on demand, apply evidence-based SEO changes in source, and submit one pull request without writing to the default branch.
 on:
   workflow_dispatch:
   schedule: weekly on monday
-  skip-if-match: 'is:issue is:open in:title "[SEO Audit]"'
+  skip-if-match: 'is:pr is:open in:title "[SEO Weekly]"'
 permissions:
   contents: read
   issues: read
@@ -12,28 +12,68 @@ permissions:
 strict: true
 engine: codex
 model: openai/gpt-6.1-sol
+timeout-minutes: 60
 imports:
   - shared/seo-agent-runtime.md
-network:
-  allowed: []
+  - shared/seo-implementation-runtime.md
+checkout:
+  fetch-depth: 0
 safe-outputs:
-  create-issue:
-    title-prefix: "[SEO Audit] "
+  create-pull-request:
+    title-prefix: "[SEO Weekly] "
+    draft: true
     max: 1
-    close-older-issues: true
+    expires: 21
+    if-no-changes: error
+    allowed-files:
+      - "src/**"
+      - "public/**"
+      - "app/**"
+      - "pages/**"
+      - "components/**"
+      - "content/**"
+      - "blog/**"
+      - "docs/**"
+      - "assets/**"
+      - "static/**"
+      - "lib/**"
+      - "layouts/**"
+      - "templates/**"
+      - "views/**"
+      - "resources/**"
+      - "**/*.html"
+      - "**/robots.txt"
+      - "**/sitemap.xml"
+      - "**/sitemap*.xml"
+      - "Seo Agent/sites/**"
+  create-issue:
+    title-prefix: "[SEO Weekly] "
+    max: 1
 ---
 
-# Weekly SEO Audit
+# Weekly SEO Automation
 
-Run `Seo Agent/workflows/codebase-seo-audit.md` for the active site.
+Run `Seo Agent/workflows/weekly-seo-automation.md` for the active site.
 
-This workflow is analysis-only:
-- Do not modify application files.
-- Do not open a pull request.
-- Do not invent rankings, traffic, or competitor metrics.
+This workflow implements source changes. A recommendations-only pull request is not success.
 
-Create one issue with the executive summary, findings by severity, source evidence,
-and recommended next actions. Distinguish source-confirmed issues from checks that
-need a live website.
+Required behavior:
+- Check out and analyze the complete repository. Do not assume a framework.
+- Use source files as the primary evidence. Use a live URL only when one is configured and reachable.
+- Research SEO trends, query intent, and comparable pages when search tools work.
+- If external research is unavailable, continue with repository analysis and state that limitation.
+- Do not invent rankings, traffic, search volume, keyword difficulty, or competitor findings.
+- Save research, analysis, plans, implementations, and verification results under the active site `work/` folder.
+- Starting this workflow is approval to implement the safe items in the plan written during this run.
+- The checked-out branch may be the default branch. Edit the workspace only. Do not commit or push to that branch.
+- Do not create a local git branch. `create-pull-request` publishes the workspace diff onto an automation branch.
+- Implement meaningful SEO improvements in source, including metadata, landing pages, content, and technical SEO when the evidence supports them.
+- Do not invent a live canonical URL, production domain, client metrics, or missing image assets.
+- Run the discovered install, build, test, and lint commands. If a check fails, fix the issue caused by this run and retry at most 2 times.
+- Never claim a validation passed unless the command was actually run and succeeded.
+- After verification passes, open one draft pull request. The body must list implemented changes, research findings or the research limitation, validation results, and remaining recommendations.
+- Never merge. Never deploy.
 
-If an open `[SEO Audit]` issue already covers the same findings, `noop`.
+If an open `[SEO Weekly]` pull request already exists, the run is skipped before the agent starts.
+If setup cannot be completed, or verification still fails after retries, `report_incomplete`.
+If there is no safe source change to make, `noop`.

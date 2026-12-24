@@ -24,5 +24,6 @@ last_discovery_date: 2026-12-23
 
 ## Notes
 This file is site-specific. Other websites replace these values during discovery.
-`working_branch: current` means keep the checked-out branch and do not create a new branch per run.
-Implementation must stop when the current branch is `main`.
+`working_branch: current` means local interactive runs keep the checked-out branch.
+GitHub Agentic Workflows publishes workspace edits onto an automation branch and opens a
+pull request into the checked-out branch. Do not commit implementation changes to `main`.

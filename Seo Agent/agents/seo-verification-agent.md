@@ -5,7 +5,7 @@ purpose: Verify implemented titles, metas, headings, canonicals, schema, links, 
 context: [seo-strategy, page-inventory, seo-implementation-map, tone-of-voice]
 inputs:
   required: ["implementation change log in {work}/implementations/"]
-  optional: ["content-evaluator output", "approved implementation plan"]
+  optional: ["content-evaluator output", "implementation plan"]
 depends_on: [code-verification-agent]
 collaborators: [content-evaluator, build-test-verification-agent]
 skills: [seo-change-verification, seo-quality-check]

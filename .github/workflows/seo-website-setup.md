@@ -10,6 +10,7 @@ permissions:
 strict: true
 engine: codex
 model: openai/gpt-6.1-sol
+timeout-minutes: 30
 imports:
   - shared/seo-agent-runtime.md
 checkout:
@@ -19,14 +20,15 @@ safe-outputs:
     title-prefix: "[SEO Setup] "
     draft: true
     max: 1
-    preserve-branch-name: true
-    base-branch: main
+    if-no-changes: error
     allowed-files:
       - "Seo Agent/sites/**"
   push-to-pull-request-branch:
     target: "*"
     required-title-prefix: "[SEO Setup]"
     max: 1
+    allowed-files:
+      - "Seo Agent/sites/**"
   create-issue:
     title-prefix: "[SEO Setup] "
     max: 1
@@ -38,11 +40,11 @@ Run `Seo Agent/workflows/website-setup.md`.
 
 Do not modify application source.
 
-If the current branch is `main`, create one issue that setup discovery is ready and that
-configuration changes must be run from a non-main current branch. Do not commit to `main`.
+The current branch may be the default branch. Write or refresh `Seo Agent/sites/<site-id>/`
+in the workspace. Do not commit to the default branch. `create-pull-request` publishes
+the configuration onto an automation branch.
 
-If the current branch is not `main`, write or refresh `Seo Agent/sites/<site-id>/`.
-If an open `[SEO Setup]` pull request already exists for this branch, push to that pull
-request branch. Otherwise open a draft pull request from the current branch into `main`.
+If an open `[SEO Setup]` pull request already exists, push to that pull request branch
+when allowed. Otherwise open a draft pull request.
 
 If setup files are already complete and the fingerprint still matches, `noop`.

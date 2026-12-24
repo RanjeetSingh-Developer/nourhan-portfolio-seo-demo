@@ -1,10 +1,10 @@
 ---
 id: landing-page-implementation-agent
 group: implementation
-purpose: Apply approved landing page SEO changes directly in source files.
+purpose: Apply landing page SEO changes directly in source files.
 context: [repository-profile, page-inventory, seo-implementation-map, tone-of-voice]
 inputs:
-  required: ["approved implementation plan in {work}/project-plans/"]
+  required: ["implementation plan in {work}/project-plans/"]
   optional: ["{work}/landing-page-audits/", "{work}/optimized-content/"]
 depends_on: [project-manager]
 collaborators: [code-verification-agent, seo-verification-agent]

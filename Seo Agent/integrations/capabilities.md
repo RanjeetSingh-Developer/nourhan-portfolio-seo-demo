@@ -23,7 +23,7 @@ connected in the current runtime. Never claim a tool is available because a togg
 | `file-read` | Read framework, site config, and `{work}` artifacts | Workspace filesystem | Provider-dependent, see `providers/` |
 | `file-write` | Save artifacts to `{work}` | Workspace filesystem | Return the artifact in chat and tell the user where to save it |
 | `repo-read` | Read website source, routes, metadata, and build files | Workspace filesystem | Ask the user for the relevant source excerpts. |
-| `repo-write` | Edit approved website source files | Workspace filesystem | Stop and return a patch the user can apply. |
+| `repo-write` | Edit planned website source files | Workspace filesystem | Stop and return a patch the user can apply. |
 | `git-ops` | Inspect branch, status, diff, and open pull requests | Git CLI / GitHub read tools | Stop and report that git state could not be verified. |
 | `build-test` | Run discovered install, build, test, and lint commands | Project package manager and scripts | Report which commands are missing. Do not invent results. |
 

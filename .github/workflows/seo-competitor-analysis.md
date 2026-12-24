@@ -9,11 +9,10 @@ permissions:
 strict: true
 engine: codex
 model: openai/gpt-6.1-sol
+timeout-minutes: 30
 imports:
   - shared/seo-agent-runtime.md
-tools:
-  web-search: {}
-  web-fetch: {}
+  - shared/seo-research-runtime.md
 safe-outputs:
   create-issue:
     title-prefix: "[SEO Competitors] "
@@ -27,4 +26,6 @@ Read the active site inventory so this website is compared from source. Run
 highest-priority theme in the site SEO strategy.
 
 Do not modify application source. Create one issue with the SEO brief and source-based
-gaps. If search tools are unavailable, `report_incomplete`.
+gaps. If search tools are unavailable, continue with repository analysis and state that
+live competitor research was unavailable. Do not invent competitor findings.
+If setup is incomplete and cannot be completed from repository evidence, `report_incomplete`.

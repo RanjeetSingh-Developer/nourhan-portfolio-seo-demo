@@ -10,24 +10,35 @@ Stop and get explicit user approval before:
 | Action | Why |
 |---|---|
 | Publishing content or changing a live website or CMS | Agents produce drafts, source changes, and pull requests. Humans merge and deploy. |
-| Editing website source during an implementation task the user or workflow started | Implementation is allowed only for the approved plan, on the current branch, and only through a pull request into the configured base branch. |
-| Editing site configuration in `{site}` | setup-agent and website-setup-agent edit config during setup, update, or discovery the user started. Implementation runs may refresh discovery files when the repository fingerprint changed. |
 | Changing pages or sections listed as off-limits in `{site}/seo-strategy.md` | Off-limits means no proposed changes without approval. |
 | Running paid API calls at volume (for example DataForSEO batch requests) | These cost money per call. |
 | Writing records to an external tracker (Airtable, Sheets, Notion) | External system of record. |
 | Any deployment, scheduling, or automation setup (for example n8n) | Not authorized by default. |
+| Inventing claims, deleting pages, or adding a new application architecture | These are high-risk and stay as recommendations until a human approves them. |
+
+Starting an implementation task, including a scheduled or dispatched GitHub Agentic
+Workflow, is approval to edit website source for the safe items in the plan produced
+during that same run. Human review happens on the pull request. Interactive sessions
+that have not started an implementation task still write a plan first and wait.
+
+Editing site configuration in `{site}` is allowed during setup, update, or discovery,
+and during implementation runs that refresh discovery files when the repository
+fingerprint changed.
 
 content-evaluator is the content quality gate. Code, SEO, build/test, and conflict
 verification agents are required before a pull request claims success. A failed required
 check blocks the pull request until it is fixed or a human accepts the remaining issue.
 
 Git rules:
-- Work on the current checked-out branch. Do not create a new branch for each run.
-- Open or update one pull request from the current branch into the configured base branch.
+- Local interactive runs work on the current checked-out branch.
+- GitHub Agentic Workflows edits the workspace and publishes through safe outputs onto
+  an automation branch. The agent must not commit or push to the base branch.
+- Open or update one pull request into the checked-out base branch.
 - Never commit implementation changes directly to the base branch.
 - Never merge a pull request. Never deploy.
 - Never force-push. Never discard unrelated user changes.
-- If the current branch is the base branch, stop implementation and ask for a review branch.
+- Do not stop an implementation run only because the checked-out branch is the base branch
+  when the provider delivers changes through a pull request.
 
 ## Secrets
 

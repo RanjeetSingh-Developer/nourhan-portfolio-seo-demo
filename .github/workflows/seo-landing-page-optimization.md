@@ -1,6 +1,6 @@
 ---
-description: Analyze landing pages from source, implement approved improvements on the current branch, verify, and open a review pull request.
-intent: Improve landing-page SEO in source through a reviewed pull request from the current branch, without merging or deploying.
+description: Analyze landing pages from source, implement safe improvements, verify, and open a review pull request.
+intent: Improve landing-page SEO in source through a reviewed pull request, without merging or deploying.
 on:
   workflow_dispatch:
 permissions:
@@ -10,32 +10,46 @@ permissions:
 strict: true
 engine: codex
 model: openai/gpt-6.1-sol
+timeout-minutes: 45
 imports:
   - shared/seo-agent-runtime.md
-checkout:
-  fetch-depth: 0
-network:
-  allowed:
-    - defaults
-    - node
+  - shared/seo-implementation-runtime.md
 safe-outputs:
   create-pull-request:
     title-prefix: "[SEO Landing] "
     draft: true
     max: 1
-    preserve-branch-name: true
-    base-branch: main
+    if-no-changes: error
     allowed-files:
       - "src/**"
       - "public/**"
       - "app/**"
       - "pages/**"
+      - "components/**"
       - "content/**"
+      - "blog/**"
+      - "docs/**"
+      - "assets/**"
+      - "static/**"
+      - "**/*.html"
       - "Seo Agent/sites/**"
   push-to-pull-request-branch:
     target: "*"
     required-title-prefix: "[SEO Landing]"
     max: 1
+    allowed-files:
+      - "src/**"
+      - "public/**"
+      - "app/**"
+      - "pages/**"
+      - "components/**"
+      - "content/**"
+      - "blog/**"
+      - "docs/**"
+      - "assets/**"
+      - "static/**"
+      - "**/*.html"
+      - "Seo Agent/sites/**"
   create-issue:
     title-prefix: "[SEO Landing] "
     max: 1
@@ -43,16 +57,18 @@ safe-outputs:
 
 # Landing Page Optimization
 
-If the current branch is `main`, stop implementation and create one issue asking the
-SEO team to rerun this workflow on the review branch. Do not create a new branch.
+The current branch may be the default branch. Edit the workspace only. Do not create a
+local branch. Starting this workflow approves implementation of the safe landing-page
+items in the plan written during this run.
 
-Otherwise:
 1. Run landing page analysis from source.
-2. Write an implementation plan.
+2. Write an implementation plan under the active site `work/` folder.
 3. Run `Seo Agent/workflows/seo-implementation.md` with the landing-page implementation agent.
-4. Verify code, SEO, build/test, and git scope.
-5. If an open `[SEO Landing]` pull request already exists for this branch, push to it.
-   Otherwise open a draft pull request from the current branch into `main`.
+4. Verify code, SEO, build/test, and git scope. Retry failed checks at most 2 times.
+5. If an open `[SEO Landing]` pull request already exists, push to it when allowed.
+   Otherwise open a draft pull request.
 
 The pull request body must list changed files, SEO improvements, keywords, verification
 results, and remaining issues. Never merge. Never deploy.
+
+If verification still fails after retries, `report_incomplete`.

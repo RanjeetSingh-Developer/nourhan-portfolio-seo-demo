@@ -20,5 +20,6 @@ last_discovery_date: {{REPLACE_ME}}
 
 ## Notes
 Discovery writes observed repository facts here. Do not hardcode a framework in agents.
-`working_branch: current` means keep using the checked-out branch. Implementation must
-not run when the current branch equals `base_branch`.
+`working_branch: current` means local interactive runs keep the checked-out branch.
+GitHub Agentic Workflows publishes workspace edits onto an automation branch. Never commit
+implementation changes directly to `base_branch`.
