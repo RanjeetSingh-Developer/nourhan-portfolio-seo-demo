@@ -21,9 +21,9 @@ Start at `Seo Agent/AGENTS.md`. Then follow `core/framework-rules.md` and
 | Implementation delivery | Workspace edits plus `create-pull-request` or `push-to-pull-request-branch` |
 | `repo-read` / `file-read` | Workspace checkout |
 | `repo-write` | Agent edits in the workspace; safe outputs publish the diff |
-| `web-search` / `web-fetch` | Hosted web tools and fetch tools, enabled for research and implementation workflows |
+| `web-search` / `web-fetch` | Engine-dependent. Current Gemini workflows enable `web-fetch`. Native web search is unavailable on Gemini, so research continues from fetched pages and repository evidence. |
 | `build-test` | Discovered commands from `{site}/validation-commands.md` |
-| Secrets | GitHub Actions secrets, never Markdown |
+| Secrets | GitHub Actions secrets, never Markdown. The engine and required secret are selected only in `.github/workflows/shared/seo-engine.md`. |
 
 ## Git rules for this provider
 - Check out the branch selected for the run. Scheduled runs use the default branch.

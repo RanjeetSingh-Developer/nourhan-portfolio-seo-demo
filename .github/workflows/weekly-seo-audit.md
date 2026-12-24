@@ -10,15 +10,15 @@ permissions:
   issues: read
   pull-requests: read
 strict: true
-engine: codex
-model: openai/gpt-6.1-sol
 timeout-minutes: 60
 imports:
+  - shared/seo-engine.md
   - shared/seo-agent-runtime.md
   - shared/seo-implementation-runtime.md
 checkout:
   fetch-depth: 0
 safe-outputs:
+  threat-detection: false
   create-pull-request:
     title-prefix: "[SEO Weekly] "
     draft: true

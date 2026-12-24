@@ -15,8 +15,9 @@ Do not hardcode a repository name, account, domain, or framework in the agent fi
 2. Checks out the full repository.
 3. Loads `Seo Agent/AGENTS.md` and analyzes stack, routing, pages, components, content,
    metadata, sitemap, robots, and structured data from source.
-4. Researches SEO opportunities when hosted web tools work. If research is unavailable,
-   it continues with repository analysis and reports that limitation.
+4. Researches SEO opportunities when web fetch works. Gemini does not provide native
+   web search. If research is unavailable, it continues with repository analysis and
+   reports that limitation.
 5. Writes artifacts to `Seo Agent/sites/<site-id>/work/`.
 6. Implements safe SEO source changes.
 7. Runs the discovered install, build, test, and lint commands and retries failures
@@ -42,6 +43,7 @@ Seo Agent/
 .github/workflows/seo-website-setup.md
 .github/workflows/seo-keyword-research.md
 .github/workflows/seo-competitor-analysis.md
+.github/workflows/shared/seo-engine.md
 .github/workflows/shared/seo-agent-runtime.md
 .github/workflows/shared/seo-implementation-runtime.md
 .github/workflows/shared/seo-research-runtime.md
@@ -83,21 +85,68 @@ left after setup:
 repository, or `none` when a command does not exist. The agent must not invent a pass.
 
 Optional paid tools in `data-sources.md` stay `off` unless you connect them. The default
-research path is built-in web search. No DataForSEO, Firecrawl, or other paid service
-is required.
+research path is web fetch plus repository evidence. Gemini does not provide native web
+search. No DataForSEO, Firecrawl, or other paid service is required.
 
 ## GitHub secrets
 
-Add this repository secret:
+Add the secret required by the engine in `.github/workflows/shared/seo-engine.md`.
 
 | Secret | Required | Purpose |
 |---|---|---|
-| `OPENAI_API_KEY` | Yes, unless `CODEX_API_KEY` is set | Codex engine authentication |
+| `GEMINI_API_KEY` | Yes, while the engine is `gemini` | Gemini CLI authentication |
 
-`CODEX_API_KEY` is also accepted by the compiled workflows. Set one of the two.
 Do not put the key in Markdown, workflow files, or site config.
 
-No other paid API secret is required.
+```bash
+gh secret set GEMINI_API_KEY --app actions
+```
+
+No other paid API secret is required for the current Gemini engine.
+
+## Change the AI engine in one place
+
+Every SEO workflow imports `.github/workflows/shared/seo-engine.md`. Change the engine
+only in that file. Do not add `engine` or `model` back to the individual workflow files.
+
+Current selection:
+
+```yaml
+engine: gemini
+```
+
+To switch later, for example to Claude:
+
+1. Set `engine: claude` in `.github/workflows/shared/seo-engine.md`.
+2. Set `model` only if that engine needs an exact model id. Codex has no default model.
+3. Add the matching secret: `ANTHROPIC_API_KEY` for Claude, `OPENAI_API_KEY` or
+   `CODEX_API_KEY` for Codex, `GEMINI_API_KEY` for Gemini.
+4. If the new engine supports native web search, add `web-search: {}` to
+   `.github/workflows/shared/seo-research-runtime.md` and
+   `.github/workflows/shared/seo-implementation-runtime.md`.
+5. Run `gh aw compile --strict --approve`.
+6. Confirm each `.lock.yml` file contains the new engine id and validates the new secret.
+7. Commit and push the Markdown files and regenerated lock files.
+
+Keep `agy` off these workflows. It uses the same Gemini key, but its native timeout is
+too short for the SEO runs.
+
+## Threat detection with Gemini
+
+These workflows compile with gh-aw v1.4.8. That compiler cannot run Gemini threat
+detection and would otherwise fall back to Copilot, which needs a separate Copilot
+credential. This personal repository authenticates the SEO agent with `GEMINI_API_KEY`
+only, so each workflow sets:
+
+```yaml
+safe-outputs:
+  threat-detection: false
+```
+
+The compiler does not apply that setting from the shared engine import when a workflow
+already declares its own `safe-outputs`. Keep the flag on each workflow until you switch
+to an engine whose detection can run with a secret this repository actually has, then
+remove the flag and recompile. Review every automation pull request before merging.
 
 ## GitHub permissions and settings
 
@@ -160,9 +209,12 @@ gh aw version
 From the repository root:
 
 ```bash
-gh aw compile --strict
-gh aw compile --strict --validate
+gh aw compile --strict --approve
+gh aw compile --strict --approve --validate
 ```
+
+Use `--approve` after an engine switch. The compiler treats the new engine secret as a
+restricted secret and warns until that change is approved.
 
 Commit the updated Markdown files and generated `.lock.yml` files. Push them to GitHub.
 
@@ -204,3 +256,9 @@ accept the source changes.
 - The Monday schedule does not run until the workflow files are on the default branch.
 - If Node.js is the only configured runtime, a site that builds with another toolchain
   needs that runtime added before build verification can pass.
+- Gemini has no native web search. Research uses web fetch and repository evidence, and
+  the agent must report when live search results were unavailable.
+- AI threat detection is off for the current Gemini workflows on gh-aw v1.4.8. Review
+  the pull request diff before merging.
+- Workflow source changes must be committed and pushed before a GitHub Actions run uses
+  the new engine. Scheduled runs read those files from the default branch.
