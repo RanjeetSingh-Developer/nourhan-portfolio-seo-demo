@@ -9,11 +9,10 @@ permissions:
 strict: true
 engine: codex
 model: openai/gpt-6.1-sol
+timeout-minutes: 30
 imports:
   - shared/seo-agent-runtime.md
-tools:
-  web-search: {}
-  web-fetch: {}
+  - shared/seo-research-runtime.md
 safe-outputs:
   create-issue:
     title-prefix: "[SEO Keywords] "
@@ -27,4 +26,6 @@ research only when needed to judge intent. Do not invent search volume or diffic
 Do not modify application source.
 
 Create one issue with the keyword map, cannibalization risks, and recommended pages.
-If setup is incomplete, `report_incomplete`.
+If search tools are unavailable, continue with repository-based mapping and state that
+search volume, difficulty, and live SERP evidence were unavailable.
+If setup is incomplete and cannot be completed from repository evidence, `report_incomplete`.

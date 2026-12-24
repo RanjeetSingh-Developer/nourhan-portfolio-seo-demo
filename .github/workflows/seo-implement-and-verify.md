@@ -1,6 +1,6 @@
 ---
-description: Implement an approved SEO plan on the current branch, verify it, and open or update a review pull request.
-intent: Apply already approved SEO source changes safely on the current branch and submit them for human review.
+description: Analyze the repository, implement safe SEO source changes, verify them, and open a review pull request.
+intent: Apply evidence-based SEO source changes and submit them for human review through a pull request.
 on:
   workflow_dispatch:
 permissions:
@@ -10,35 +10,52 @@ permissions:
 strict: true
 engine: codex
 model: openai/gpt-6.1-sol
+timeout-minutes: 45
 imports:
   - shared/seo-agent-runtime.md
-checkout:
-  fetch-depth: 0
-network:
-  allowed:
-    - defaults
-    - node
+  - shared/seo-implementation-runtime.md
 safe-outputs:
   create-pull-request:
     title-prefix: "[SEO Implement] "
     draft: true
     max: 1
-    preserve-branch-name: true
-    base-branch: main
+    if-no-changes: error
     allowed-files:
       - "src/**"
       - "public/**"
       - "app/**"
       - "pages/**"
+      - "components/**"
       - "content/**"
       - "blog/**"
-      - "robots.txt"
-      - "sitemap.xml"
+      - "docs/**"
+      - "assets/**"
+      - "static/**"
+      - "**/*.html"
+      - "**/robots.txt"
+      - "**/sitemap.xml"
+      - "**/sitemap*.xml"
       - "Seo Agent/sites/**"
   push-to-pull-request-branch:
     target: "*"
     required-title-prefix: "[SEO Implement]"
     max: 1
+    allowed-files:
+      - "src/**"
+      - "public/**"
+      - "app/**"
+      - "pages/**"
+      - "components/**"
+      - "content/**"
+      - "blog/**"
+      - "docs/**"
+      - "assets/**"
+      - "static/**"
+      - "**/*.html"
+      - "**/robots.txt"
+      - "**/sitemap.xml"
+      - "**/sitemap*.xml"
+      - "Seo Agent/sites/**"
   create-issue:
     title-prefix: "[SEO Implement] "
     max: 1
@@ -46,11 +63,14 @@ safe-outputs:
 
 # SEO Implementation and Verification
 
-If the current branch is `main`, stop and create one issue asking for a rerun on the
-review branch. Do not create a new branch.
+Run analysis if needed, write an implementation plan under the active site `work/`
+folder, then run `Seo Agent/workflows/seo-implementation.md`.
 
-If no approved implementation plan exists, `report_incomplete`.
+Starting this workflow is approval to implement the safe items in the plan written
+during this run. The current branch may be the default branch. Edit the workspace only.
+Do not commit to the default branch and do not create a local branch.
 
-Otherwise run `Seo Agent/workflows/seo-implementation.md`. Open or update a draft pull
-request from the current branch into `main` only after required verification passes.
+Open or update one draft pull request only after required verification passes.
 Never merge. Never deploy.
+
+If verification still fails after 2 retries, `report_incomplete`.
