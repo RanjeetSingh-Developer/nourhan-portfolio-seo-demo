@@ -26,7 +26,8 @@ branch is the configured base branch.
 1. Load `AGENTS.md` and pass the setup gate. If `{site}` still has setup markers, run
    `workflows/website-setup.md` first. Refresh discovery when the fingerprint is stale.
 2. Record framework, routing, pages, components, content sources, metadata, sitemap,
-   robots, structured data, and validation commands from source.
+   robots, structured data, and validation commands from source. For ASP.NET Core MVC,
+   include controllers, Razor views, shared layouts, and `wwwroot`.
 3. Run the analysis set this repository needs:
    - landing-page-seo-agent
    - blog-seo-agent

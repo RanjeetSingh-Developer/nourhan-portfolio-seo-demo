@@ -9,7 +9,7 @@ Audit the technical foundations that let search engines and AI systems crawl, re
 
 ## Audit areas
 
-1. **Crawlability**: robots.txt, internal linking, crawl depth, sitemap, HTTP status codes, redirect chains.
+1. **Crawlability**: robots.txt, internal linking, crawl depth, sitemap, HTTP status codes, redirect chains. In ASP.NET Core MVC, also check `wwwroot`, route templates, and `web.config` or middleware redirects.
 2. **Indexability**: canonicals, noindex directives, duplicates, thin pages, parameter handling.
 3. **Rendering**: JS-dependent content, mobile rendering, hydration issues, lazy-loaded content.
 4. **Performance**: LCP, INP, CLS. Identify causes (render-blocking resources, oversized JS, layout shifts).

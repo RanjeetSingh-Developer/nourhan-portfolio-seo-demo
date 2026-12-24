@@ -30,6 +30,7 @@ safe-outputs:
       - "public/**"
       - "app/**"
       - "pages/**"
+      - "Pages/**"
       - "components/**"
       - "content/**"
       - "blog/**"
@@ -40,8 +41,30 @@ safe-outputs:
       - "layouts/**"
       - "templates/**"
       - "views/**"
+      - "Views/**"
       - "resources/**"
+      - "wwwroot/**"
+      - "Controllers/**"
+      - "controllers/**"
+      - "Areas/**"
+      - "areas/**"
+      - "**/wwwroot/**"
+      - "**/Views/**"
+      - "**/views/**"
+      - "**/Controllers/**"
+      - "**/controllers/**"
+      - "**/Pages/**"
+      - "**/pages/**"
+      - "**/Areas/**"
+      - "**/areas/**"
       - "**/*.html"
+      - "**/*.cshtml"
+      - "**/*.cshtml.cs"
+      - "**/*.razor"
+      - "**/*Controller.cs"
+      - "**/Program.cs"
+      - "**/Startup.cs"
+      - "**/web.config"
       - "**/robots.txt"
       - "**/sitemap.xml"
       - "**/sitemap*.xml"
@@ -59,6 +82,7 @@ This workflow implements source changes. A recommendations-only pull request is 
 
 Required behavior:
 - Check out and analyze the complete repository. Do not assume a framework.
+- For ASP.NET Core MVC, inspect controllers, Razor views, shared layouts, Pages, Areas, and `wwwroot`. Edit the files that actually emit titles, metadata, headings, canonicals, robots, sitemap, and structured data.
 - Use source files as the primary evidence. Use a live URL only when one is configured and reachable.
 - Research SEO trends, query intent, and comparable pages when search tools work.
 - If external research is unavailable, continue with repository analysis and state that limitation.

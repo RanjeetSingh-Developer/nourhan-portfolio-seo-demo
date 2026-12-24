@@ -1,4 +1,4 @@
-# SEO Agent setup guide
+﻿# SEO Agent setup guide
 
 Use this guide to run the reusable SEO Agent in this repository or copy it into another
 GitHub repository, account, or website stack.
@@ -178,10 +178,14 @@ run. Manual dispatch can select another branch after those files exist.
 
 The workflows do not assume Angular. Discovery reads the repository.
 
-The implementation runtime currently installs Node.js 22 because many websites build
-with npm, and this keeps validation available. If the target repository builds with
-another toolchain, add the matching runtime to
-`.github/workflows/shared/seo-implementation-runtime.md` and recompile. Examples:
+The implementation runtime installs Node.js 22 for this Angular site and for Gemini CLI.
+It also installs the .NET 10 SDK when the repository contains a `.csproj`, `.sln`, or
+`global.json`. That covers ASP.NET Core MVC. If the MVC project needs a different SDK,
+set `runtimes.dotnet.version` in
+`.github/workflows/shared/seo-implementation-runtime.md` to the version in `global.json`
+or the project target framework, then recompile.
+
+For another toolchain, add the matching runtime to that same file. Example:
 
 ```yaml
 runtimes:
@@ -191,10 +195,29 @@ runtimes:
     version: "3.12"
 ```
 
-Allowed pull request paths cover common source folders such as `src/`, `public/`,
-`app/`, `pages/`, `content/`, and root HTML, robots, and sitemap files. If a site keeps
-SEO files somewhere else, add that path to `allowed-files` in the workflow Markdown
-and recompile.
+Allowed pull request paths cover common source folders and ASP.NET Core MVC files,
+including `Views/`, `Controllers/`, `Pages/`, `Areas/`, `wwwroot/`, `*.cshtml`,
+`Program.cs`, `web.config`, HTML, robots, and sitemaps. Path matching is case-sensitive
+on GitHub runners, so both `Views/` and `views/` are listed. If a site keeps SEO files
+somewhere else, add that path to `allowed-files` in the workflow Markdown and recompile.
+
+## ASP.NET Core MVC
+
+Copy the same SEO files into the MVC repository. Do not create a separate MVC workflow
+set. Website Setup discovers the stack from source.
+
+The agent looks for:
+- `Views/**/*.cshtml` and `Views/Shared/_Layout.cshtml`
+- `Controllers/` and `ViewData` titles
+- `Pages/` and `Areas/` when those exist
+- `wwwroot/robots.txt`, sitemaps, and other public files
+- `Program.cs`, `Startup.cs`, and `web.config` when they control redirects or hosting
+
+Validation uses the discovered .NET commands, usually `dotnet restore` and
+`dotnet build`. The agent must not invent npm commands for an MVC repository.
+
+After copying, set `default_site`, add `GEMINI_API_KEY`, compile, and run Website Setup
+before the weekly workflow.
 
 ## Compile, validate, and run
 
@@ -254,8 +277,10 @@ accept the source changes.
   That is an architecture change and is not added unless the existing stack already
   supports it.
 - The Monday schedule does not run until the workflow files are on the default branch.
-- If Node.js is the only configured runtime, a site that builds with another toolchain
-  needs that runtime added before build verification can pass.
+- If an MVC repository needs a .NET SDK other than 10.0, update
+  `runtimes.dotnet.version` before expecting `dotnet build` to pass.
+- If a site builds with a toolchain other than Node.js or .NET, add that runtime before
+  build verification can pass.
 - Gemini has no native web search. Research uses web fetch and repository evidence, and
   the agent must report when live search results were unavailable.
 - AI threat detection is off for the current Gemini workflows on gh-aw v1.4.8. Review

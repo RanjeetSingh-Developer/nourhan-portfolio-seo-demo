@@ -13,6 +13,9 @@ the safe items in the plan produced during the same run.
 - Read `{site}/repository-profile.md` and follow the discovered stack and conventions.
 - Change only files listed in the plan.
 - Reuse existing components, content sources, and styles.
+- For ASP.NET Core MVC, edit the Razor layout, views, controllers, and `wwwroot` files
+  that emit the public HTML. Keep the existing MVC structure. Do not replace it with a
+  JavaScript frontend.
 - Keep behavior intact. Do not refactor unrelated code.
 - If the architecture has no blog, routing, or CMS for the requested page type, stop and
   report the missing structure instead of inventing a new application architecture

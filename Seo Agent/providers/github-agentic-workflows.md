@@ -22,7 +22,7 @@ Start at `Seo Agent/AGENTS.md`. Then follow `core/framework-rules.md` and
 | `repo-read` / `file-read` | Workspace checkout |
 | `repo-write` | Agent edits in the workspace; safe outputs publish the diff |
 | `web-search` / `web-fetch` | Engine-dependent. Current Gemini workflows enable `web-fetch`. Native web search is unavailable on Gemini, so research continues from fetched pages and repository evidence. |
-| `build-test` | Discovered commands from `{site}/validation-commands.md` |
+| `build-test` | Discovered commands from `{site}/validation-commands.md`, including `dotnet restore` and `dotnet build` for ASP.NET Core MVC |
 | Secrets | GitHub Actions secrets, never Markdown. The engine and required secret are selected only in `.github/workflows/shared/seo-engine.md`. |
 
 ## Git rules for this provider

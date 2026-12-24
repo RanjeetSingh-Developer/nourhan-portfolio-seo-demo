@@ -19,6 +19,7 @@ Use repository files as the primary evidence for this website.
 - Thin or missing sections
 - Duplicate metadata across pages
 - Rendering constraints visible in source, such as client-only content
+- For ASP.NET Core MVC, metadata and headings in `_Layout.cshtml`, page views, `ViewData`, and tag helpers
 
 ## External research
 Use web search or fetch only for competitor pages, SERP intent, or a live URL when one
