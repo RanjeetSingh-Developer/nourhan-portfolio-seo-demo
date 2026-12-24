@@ -8,13 +8,13 @@ permissions:
   issues: read
   pull-requests: read
 strict: true
-engine: codex
-model: openai/gpt-6.1-sol
 timeout-minutes: 45
 imports:
+  - shared/seo-engine.md
   - shared/seo-agent-runtime.md
   - shared/seo-implementation-runtime.md
 safe-outputs:
+  threat-detection: false
   create-pull-request:
     title-prefix: "[SEO Implement] "
     draft: true

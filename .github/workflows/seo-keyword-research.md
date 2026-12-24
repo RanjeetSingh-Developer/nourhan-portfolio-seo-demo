@@ -7,13 +7,13 @@ permissions:
   contents: read
   issues: read
 strict: true
-engine: codex
-model: openai/gpt-6.1-sol
 timeout-minutes: 30
 imports:
+  - shared/seo-engine.md
   - shared/seo-agent-runtime.md
   - shared/seo-research-runtime.md
 safe-outputs:
+  threat-detection: false
   create-issue:
     title-prefix: "[SEO Keywords] "
     max: 1
